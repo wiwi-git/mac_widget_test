@@ -41,6 +41,7 @@
 		1794CEAB2E2F49B40002B781 /* PhotoFrameWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PhotoFrameWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1794CEAD2E2F49B40002B781 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		1794CEAF2E2F49B40002B781 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		1794CEE12E2F49B60002B781 /* PhotoFrameWidgetTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoFrameWidgetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -72,6 +73,11 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		1794CEE22E2F49B60002B781 /* PhotoFrameWidgetTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PhotoFrameWidgetTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +97,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1794CEE42E2F49B60002B781 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -100,6 +113,7 @@
 				1794CE9A2E2F49810002B781 /* PhotoFrameWidget */,
 				1794CEB12E2F49B40002B781 /* PhotoFrameWidgetExtension */,
 				1794CED02E2F49B60002B781 /* Shared */,
+				1794CEE22E2F49B60002B781 /* PhotoFrameWidgetTests */,
 				1794CEAC2E2F49B40002B781 /* Frameworks */,
 				1794CE992E2F49810002B781 /* Products */,
 			);
@@ -110,6 +124,7 @@
 			children = (
 				1794CE982E2F49810002B781 /* PhotoFrameWidget.app */,
 				1794CEAB2E2F49B40002B781 /* PhotoFrameWidgetExtension.appex */,
+				1794CEE12E2F49B60002B781 /* PhotoFrameWidgetTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -174,6 +189,29 @@
 			productReference = 1794CEAB2E2F49B40002B781 /* PhotoFrameWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		1794CEE02E2F49B60002B781 /* PhotoFrameWidgetTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1794CEE62E2F49B60002B781 /* Build configuration list for PBXNativeTarget "PhotoFrameWidgetTests" */;
+			buildPhases = (
+				1794CEE32E2F49B60002B781 /* Sources */,
+				1794CEE42E2F49B60002B781 /* Frameworks */,
+				1794CEE52E2F49B60002B781 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1794CED02E2F49B60002B781 /* Shared */,
+				1794CEE22E2F49B60002B781 /* PhotoFrameWidgetTests */,
+			);
+			name = PhotoFrameWidgetTests;
+			packageProductDependencies = (
+			);
+			productName = PhotoFrameWidgetTests;
+			productReference = 1794CEE12E2F49B60002B781 /* PhotoFrameWidgetTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -188,6 +226,9 @@
 						CreatedOnToolsVersion = 16.4;
 					};
 					1794CEAA2E2F49B40002B781 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					1794CEE02E2F49B60002B781 = {
 						CreatedOnToolsVersion = 16.4;
 					};
 				};
@@ -208,6 +249,7 @@
 			targets = (
 				1794CE972E2F49810002B781 /* PhotoFrameWidget */,
 				1794CEAA2E2F49B40002B781 /* PhotoFrameWidgetExtension */,
+				1794CEE02E2F49B60002B781 /* PhotoFrameWidgetTests */,
 			);
 		};
 /* End PBXProject section */
@@ -227,6 +269,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1794CEE52E2F49B60002B781 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -238,6 +287,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		1794CEA72E2F49B40002B781 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1794CEE32E2F49B60002B781 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -309,7 +365,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -367,7 +423,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.5;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -395,7 +451,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -428,7 +483,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -460,7 +514,6 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidget.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -493,7 +546,6 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidget.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -504,6 +556,36 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1794CEE72E2F49B60002B781 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = Q77G9L4656;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidgetTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1794CEE82E2F49B60002B781 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = Q77G9L4656;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.duse.PhotoFrameWidgetTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -533,6 +615,15 @@
 			buildConfigurations = (
 				1794CEC12E2F49B60002B781 /* Debug */,
 				1794CEC22E2F49B60002B781 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1794CEE62E2F49B60002B781 /* Build configuration list for PBXNativeTarget "PhotoFrameWidgetTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1794CEE72E2F49B60002B781 /* Debug */,
+				1794CEE82E2F49B60002B781 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
