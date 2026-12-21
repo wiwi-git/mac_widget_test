@@ -10,34 +10,40 @@ import WidgetKit
 
 struct PhotoEntry: TimelineEntry {
   let date: Date
-  let image: NSImage?
+  let content: WidgetPhotoContent
 }
 
-struct PhotoProvider: TimelineProvider {
-  private let store = SharedImageStore.shared
+struct PhotoProvider: AppIntentTimelineProvider {
+  private let library = PhotoLibrary.shared
 
   func placeholder(in context: Context) -> PhotoEntry {
-    PhotoEntry(date: .now, image: nil)
+    PhotoEntry(date: .now, content: .emptyLibrary)
   }
 
-  func getSnapshot(in context: Context, completion: @escaping (PhotoEntry) -> Void) {
-    completion(PhotoEntry(date: .now, image: store.loadImage()))
+  func snapshot(for configuration: SelectPhotoIntent, in context: Context) async -> PhotoEntry {
+    entry(for: configuration)
   }
 
-  func getTimeline(in context: Context, completion: @escaping (Timeline<PhotoEntry>) -> Void) {
-    let entry = PhotoEntry(date: .now, image: store.loadImage())
-    completion(Timeline(entries: [entry], policy: .never))
+  func timeline(for configuration: SelectPhotoIntent, in context: Context) async -> Timeline<PhotoEntry> {
+    Timeline(entries: [entry(for: configuration)], policy: .never)
+  }
+
+  private func entry(for configuration: SelectPhotoIntent) -> PhotoEntry {
+    PhotoEntry(
+      date: .now,
+      content: WidgetPhotoResolver.resolve(selectedID: configuration.photo?.id, library: library)
+    )
   }
 }
 
 struct PhotoFrameWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: AppConstants.widgetKind, provider: PhotoProvider()) { entry in
+    AppIntentConfiguration(kind: AppConstants.widgetKind, intent: SelectPhotoIntent.self, provider: PhotoProvider()) { entry in
       PhotoFrameWidgetEntryView(entry: entry)
         .containerBackground(.background, for: .widget)
     }
     .configurationDisplayName("Photo Frame")
-    .description("선택한 이미지를 테두리 없이 꽉 차게 보여줍니다.")
+    .description("보관함에서 고른 사진을 테두리 없이 꽉 차게 보여줍니다. 우클릭 → 위젯 편집에서 사진을 고르세요.")
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     .contentMarginsDisabled()
   }
